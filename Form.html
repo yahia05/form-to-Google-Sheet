@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form to Google Sheet</title>
+    <link
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.23.0/dist/sweetalert2.all.min.js"></script>
+  </head>
+
+  <body class="bg-light">
+    <div class="container">
+      <div class="form-container">
+        <h4 class="text-center mb-4">Form Submission to Google Sheet</h4>
+
+        <form id="submit-to-google-sheet" class="custom-form">
+          <div class="custom-form-group">
+            <label for="nom" class="custom-label">Nom Complet:</label><br />
+            <input
+              type="text"
+              name="nom"
+              id="nom"
+              class="custom-input"
+              placeholder="Nom Complet"
+              required
+            />
+          </div>
+
+          <div class="custom-form-group">
+            <label for="email" class="custom-label">Email:</label><br />
+            <input
+              type="email"
+              name="email"
+              id="email"
+              class="custom-input"
+              placeholder="Email"
+              required
+            />
+          </div>
+
+          <div class="custom-form-group">
+            <label for="tel" class="custom-label">Téléphone:</label><br />
+            <input
+              type="tel"
+              name="tel"
+              id="tel"
+              class="custom-input"
+              required
+            />
+          </div>
+
+          <div class="custom-form-group">
+            <label for="formation" class="custom-label">Formation:</label><br />
+            <select
+              name="formation"
+              id="formation"
+              class="custom-select"
+              required
+            >
+              <option value="" disabled selected hidden>Choose...</option>
+              <option value="presentiel">Présentiel</option>
+              <option value="en ligne">En Ligne</option>
+            </select>
+          </div>
+
+          <div class="custom-form-group">
+            <label for="pack" class="custom-label">Pack:</label><br />
+            <select name="pack" id="pack" class="custom-select" required>
+              <option value="" disabled selected hidden>Choose...</option>
+              <option value="Semi-Intensif">Semi-Intensif</option>
+              <option value="Intensif">Intensif</option>
+              <option value="Super-Intensif">Super-Intensif</option>
+              <option value="Spécial">Spécial</option>
+            </select>
+          </div>
+
+          <div class="custom-form-group">
+            <label for="message" class="custom-label">Message:</label><br />
+            <textarea
+              name="message"
+              id="message"
+              class="custom-textarea"
+              placeholder="Message"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="custom-button">Submit</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const scriptURL = "Your Script URL";
+      const form = document.forms["submit-to-google-sheet"];
+      const submitBtn = form.querySelector("button[type='submit']");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        var formData = new FormData(form);
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Envoi...";
+
+        fetch(scriptURL, { method: "POST", body: formData })
+          .then((response) => {
+            swal("Envoi réussi !", "Envoyé avec succès.", "success");
+            form.reset();
+          })
+          .catch((error) => {
+            swal(
+              "Error",
+              "Une erreur est survenue. Veuillez réessayer !",
+              "error"
+            );
+          })
+          .finally(() => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Submit";
+          });
+      });
+    </script>
+  </body>
+</html>
